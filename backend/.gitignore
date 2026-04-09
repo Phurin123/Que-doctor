@@ -1,0 +1,19 @@
+# Dependency folders (ห้ามเอาขึ้นเด็ดขาดเพราะขนาดใหญ่มาก)
+node_modules/
+
+# Local env files (ไฟล์เก็บ API Key หรือรหัสผ่านต่างๆ)
+.env
+.env.local
+
+# Log files
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS metadata
+.DS_Store
+Thumbs.db
+
+# Build folders (ถ้ามีการใช้ TypeScript หรือ React)
+dist/
+build/
