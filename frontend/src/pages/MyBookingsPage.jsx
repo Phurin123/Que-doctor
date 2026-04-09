@@ -18,7 +18,7 @@ function MyBookingsPage() {
     
     const fetchMyBookings = async () => {
         try {
-            const response = await axios.get('http://localhost:5000/api/bookings/my-bookings');
+            const response = await axios.get('/api/bookings/my-bookings');
             setBookings(response.data);
         } catch (err) {
             setError('ไม่สามารถโหลดข้อมูลการจองได้');
@@ -30,7 +30,7 @@ function MyBookingsPage() {
     const cancelBooking = async (bookingId) => {
         if (!window.confirm('คุณต้องการยกเลิกการจองนี้ใช่หรือไม่?')) return;
         try {
-            await axios.delete(`http://localhost:5000/api/bookings/${bookingId}`);
+            await axios.delete(`/api/bookings/${bookingId}`);
             fetchMyBookings();
         } catch (err) {
             alert('ยกเลิกไม่สำเร็จ');

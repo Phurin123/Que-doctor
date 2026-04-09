@@ -1,7 +1,12 @@
 {
   "permissions": {
     "allow": [
-      "Bash(dir C:UserslovewStudentProject4medical-booking:*)"
+      "Bash(dir C:UserslovewStudentProject4medical-booking:*)",
+      "Bash(npm run:*)",
+      "Bash(netstat -ano)",
+      "Bash(findstr :5000)",
+      "Bash(curl -s http://localhost:5000/api/doctors)",
+      "Bash(curl -s http://localhost:5000/api/doctors/1/available-dates)"
     ]
   }
 }

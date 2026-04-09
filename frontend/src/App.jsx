@@ -10,6 +10,7 @@ import LoginPage from './pages/LoginPage';
 import RegisterPage from './pages/RegisterPage';
 import MyBookingsPage from './pages/MyBookingsPage';
 import DoctorAppointmentsPage from './pages/DoctorAppointmentsPage';
+import DoctorAvailabilityPage from './pages/DoctorAvailabilityPage';
 import ProfilePage from './pages/ProfilePage';
 // Import admin pages
 import AdminDashboard from './pages/admin/AdminDashboard';
@@ -34,6 +35,7 @@ function App() {
                             <Route path="/profile" element={<PrivateRoute><ProfilePage /></PrivateRoute>} />
                             <Route path="/my-bookings" element={<PrivateRoute requiredRole="patient"><MyBookingsPage /></PrivateRoute>} />
                             <Route path="/doctor-appointments" element={<PrivateRoute requiredRole="doctor"><DoctorAppointmentsPage /></PrivateRoute>} />
+                            <Route path="/doctor-availability" element={<PrivateRoute requiredRole="doctor"><DoctorAvailabilityPage /></PrivateRoute>} />
                             <Route path="/booking/:doctorId" element={<PrivateRoute requiredRole="patient"><BookingPage /></PrivateRoute>} />
                             
                             {/* Admin Routes */}

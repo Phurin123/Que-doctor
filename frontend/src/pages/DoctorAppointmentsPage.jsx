@@ -16,7 +16,7 @@ function DoctorAppointmentsPage() {
     
     const fetchAppointments = async () => {
         try {
-            const response = await axios.get('http://localhost:5000/api/bookings/doctor-appointments');
+            const response = await axios.get('/api/bookings/doctor-appointments');
             setBookings(response.data);
         } catch (err) {
             setError('ไม่สามารถโหลดข้อมูลคิวได้');
@@ -28,7 +28,7 @@ function DoctorAppointmentsPage() {
     const cancelBooking = async (bookingId) => {
         if (!window.confirm('คุณต้องการยกเลิกการจองนี้ใช่หรือไม่?')) return;
         try {
-            await axios.delete(`http://localhost:5000/api/bookings/${bookingId}`);
+            await axios.delete(`/api/bookings/${bookingId}`);
             fetchAppointments();
         } catch (err) {
             alert('ยกเลิกไม่สำเร็จ');

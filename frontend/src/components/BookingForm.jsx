@@ -22,7 +22,7 @@ function BookingForm({ doctorId, doctorName, date, timeSlot, onSuccess, onBack }
     setError('');
     
     try {
-      const response = await axios.post('http://localhost:5000/api/bookings', {
+      const response = await axios.post('/api/bookings', {
         doctor_id: doctorId,
         patient_name: formData.patient_name,
         patient_phone: formData.patient_phone,

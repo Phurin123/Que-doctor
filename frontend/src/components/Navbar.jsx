@@ -46,6 +46,12 @@ function Navbar() {
               >
                 นัดหมายของฉัน
               </Link>
+              <Link
+                to="/doctor-availability"
+                className="text-gray-700 hover:text-blue-600"
+              >
+                จัดการวันว่าง
+              </Link>
               <Link to="/profile" className="text-gray-700 hover:text-blue-600">
                 โปรไฟล์
               </Link>

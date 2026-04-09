@@ -61,7 +61,7 @@ async function initializeDatabase() {
             )
         `);
 
-        // 5. doctor_availability
+        // 5. doctor_availability - หมอกำหนดเวลาว่างรายวัน
         await promisePool.query(`
             CREATE TABLE IF NOT EXISTS doctor_availability (
                 id INT PRIMARY KEY AUTO_INCREMENT,
@@ -73,6 +73,19 @@ async function initializeDatabase() {
                 created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
                 FOREIGN KEY (doctor_id) REFERENCES doctors(id) ON DELETE CASCADE,
                 UNIQUE KEY unique_slot (doctor_id, available_date, start_time)
+            )
+        `);
+
+        // 6. doctor_unavailable_dates - หมอบล็อกวันที่ไม่ว่าง (ลาพักร้อน, วันหยุด)
+        await promisePool.query(`
+            CREATE TABLE IF NOT EXISTS doctor_unavailable_dates (
+                id INT PRIMARY KEY AUTO_INCREMENT,
+                doctor_id INT NOT NULL,
+                unavailable_date DATE NOT NULL,
+                reason VARCHAR(255),
+                created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                FOREIGN KEY (doctor_id) REFERENCES doctors(id) ON DELETE CASCADE,
+                UNIQUE KEY unique_unavailable (doctor_id, unavailable_date)
             )
         `);
 
